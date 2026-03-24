@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Flower Shop | Demo Version</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff4081; 
+      --accent: #ffd54f; 
+      --bg: #0a0507;
+      --glass: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: var(--bg);
+      background-image: radial-gradient(circle at top right, rgba(255, 64, 129, 0.15), transparent);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: var(--glass); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--border); border-radius: 30px;
+    }
+
+    /* --- TOP HEADER --- */
+    .top-header {
+      position: fixed; top: 0; width: 100%; z-index: 1001; padding: 20px 0;
+      text-align: center; background: rgba(10, 5, 7, 0.9); border-bottom: 1px solid var(--border);
+    }
+    .top-header h2 { 
+      font-size: 1.4rem; font-weight: 800; text-transform: uppercase; letter-spacing: 3px;
+      background: linear-gradient(to right, #fff, var(--primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      height: 90vh; display: grid; grid-template-columns: 1.2fr 0.8fr;
+      align-items: center; padding: 120px 20px 40px;
+    }
+    .hero-text h1 { font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 800; line-height: 1; text-transform: uppercase; }
+    .hero-text span { color: var(--primary); text-shadow: 0 0 30px rgba(255, 64, 129, 0.5); }
+    .hero-text p { opacity: 0.7; font-size: 1rem; margin-top: 10px; letter-spacing: 1px; }
+
+    .hero-visual { position: relative; width: 260px; height: 360px; }
+    .hero-img { 
+      width: 100%; height: 100%; border-radius: 40px; border: 3px solid var(--primary);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.7); overflow: hidden;
+      transform: rotate(-3deg); animation: float 5s infinite ease-in-out;
+    }
+    .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+
+    /* --- WINDOWS --- */
+    .window {
+      display: none; position: fixed; top: 12%; left: 50%; transform: translateX(-50%);
+      width: 92%; max-width: 480px; max-height: 75vh; overflow-y: auto;
+      z-index: 900; padding: 30px; animation: slideUp 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes slideUp { from { transform: translate(-50%, 80px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+    .win-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+    .win-header h3 { color: var(--primary); font-weight: 800; text-transform: uppercase; }
+
+    label { display: block; font-size: 0.8rem; margin: 15px 0 5px; color: var(--primary); font-weight: 600; text-transform: uppercase; }
+    select, input { width: 100%; padding: 16px; border-radius: 16px; background: rgba(0,0,0,0.6); color: #fff; border: 1px solid var(--border); margin-bottom: 12px; font-family: inherit; font-size: 1rem; }
+    
+    .bill-box { background: rgba(255, 64, 129, 0.08); padding: 25px; border-radius: 20px; text-align: center; margin: 20px 0; border: 1px dashed var(--primary); }
+    .final-bill { font-size: 2.2rem; font-weight: 800; color: var(--primary); text-shadow: 0 0 15px rgba(255, 64, 129, 0.3); }
+
+    .btn-action { width: 100%; padding: 20px; border-radius: 20px; border: none; background: linear-gradient(135deg, var(--primary), #d81b60); color: #fff; font-weight: 800; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3); }
+
+    .info-card { background: rgba(255,255,255,0.02); padding: 15px; border-radius: 15px; margin-bottom: 15px; border-left: 4px solid var(--primary); }
+    .info-card h4 { font-size: 0.8rem; opacity: 0.5; text-transform: uppercase; }
+    .info-card p { font-size: 1.1rem; font-weight: 600; margin-top: 3px; }
+
+    /* --- BOTTOM NAV --- */
+    .app-nav {
+      position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 15px; z-index: 1000; width: 95%; max-width: 550px; padding: 12px; justify-content: space-around;
+    }
+    .nav-btn { background: none; border: none; color: #fff; font-size: 0.75rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; opacity: 0.4; transition: 0.4s; font-weight: 600; }
+    .nav-btn.active { opacity: 1; color: var(--primary); transform: translateY(-10px); }
+    .nav-icon { font-size: 1.8rem; margin-bottom: 4px; }
+
+    @media (max-width: 768px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 130px; } .hero-text h1 { font-size: 3rem; } .hero-visual { margin: 40px auto 0; } }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container">
+      <h2>[Your Brand Name]</h2>
+    </div>
+  </header>
+
+  <section id="home" class="hero container">
+    <div class="hero-text">
+      <h1>Pure<br><span>Elegance</span></h1>
+      <p>Luxury Flowers | Expert Delivery</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600">
+      </div>
+    </div>
+  </section>
+
+  <div id="win-profile" class="window glass">
+    <div class="win-header"><h3>👤 Customer Login</h3><span onclick="closeAll()" style="cursor:pointer; color:var(--primary); font-size:2rem;">×</span></div>
+    <div id="authForm">
+      <input type="text" id="regName" placeholder="Enter Full Name">
+      <input type="number" id="regPhone" placeholder="Enter Mobile Number">
+      <button class="btn-action" onclick="handleAuth()">Login to Demo</button>
+    </div>
+    <div id="profileInfo" style="display:none; text-align:center;">
+      <h2 id="displayName" style="color:var(--primary); font-size:2rem;"></h2>
+      <p id="displayPhone" style="opacity:0.6;"></p>
+      <button class="btn-action" style="margin-top:30px; background:rgba(255,0,0,0.15); color:#ff6666;" onclick="logout()">Logout Demo</button>
+    </div>
+  </div>
+
+  <div id="win-shop" class="window glass">
+    <div class="win-header"><h3>💐 Flower Shop</h3><span onclick="closeAll()" style="cursor:pointer; color:var(--primary); font-size:2rem;">×</span></div>
+    
+    <label>Select Flower:</label>
+    <select id="itemSelect" onchange="updatePanel()">
+      <option value="Dutch Rose">Dutch Rose (Premium)</option>
+      <option value="Red Rose">Standard Red Rose</option>
+      <option value="Marigold Maala" data-type="maala">Genda / Marigold Maala</option>
+      <option value="Orchids Special" data-fixed="800">Orchids Special (₹800)</option>
+      <option value="Tulip Premium" data-fixed="1200">Tulip Premium (₹1200)</option>
+      <option value="Jasmine Gajra" data-fixed="40">Jasmine Gajra (₹40)</option>
+    </select>
+
+    <div id="planContainer">
+      <label>Select Bouquet Size:</label>
+      <select id="planSelect" onchange="updatePanel()">
+        <option value="150">Normal (₹150)</option>
+        <option value="300">Fancy (₹300)</option>
+        <option value="500">Premium (₹500)</option>
+      </select>
+    </div>
+
+    <div id="maalaContainer" style="display:none;">
+      <label>Maala Weight/Size:</label>
+      <select id="maalaSelect" onchange="updatePanel()">
+        <option value="50">Small (₹50)</option>
+        <option value="100">Medium (₹100)</option>
+        <option value="200">Large (₹200)</option>
+      </select>
+    </div>
+
+    <div class="bill-box">
+      <span style="font-size:0.8rem; opacity:0.6;">Flower + Delivery (Demo Charge)</span>
+      <h2 class="final-bill" id="finalPrice">Total: ₹170</h2>
+    </div>
+
+    <button class="btn-action" onclick="sendWhatsApp()">✅ WhatsApp Demo Order</button>
+  </div>
+
+  <div id="win-info" class="window glass">
+    <div class="win-header"><h3>ℹ️ Details</h3><span onclick="closeAll()" style="cursor:pointer; color:var(--primary); font-size:2rem;">×</span></div>
+    <div class="info-card"><h4>Owner</h4><p>[Enter Owner Name]</p></div>
+    <div class="info-card"><h4>Shop Location</h4><p>[Enter Shop Address] 📍</p></div>
+    <div class="info-card"><h4>Contact</h4><p>[Enter Phone Number]</p></div>
+  </div>
+
+  <nav class="app-nav glass">
+    <button class="nav-btn active" onclick="showWin('home')"><span class="nav-icon">🏠</span>Home</button>
+    <button class="nav-btn" onclick="showWin('win-shop')"><span class="nav-icon">💐</span>Order</button>
+    <button class="nav-btn" onclick="showWin('win-profile')"><span class="nav-icon">👤</span>Profile</button>
+    <button class="nav-btn" onclick="showWin('win-info')"><span class="nav-icon">ℹ️</span>Info</button>
+  </nav>
+
+  <script>
+    function showWin(id) {
+      closeAll();
+      if(id !== 'home') document.getElementById(id).style.display = 'block';
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if(event && event.currentTarget) event.currentTarget.classList.add('active');
+    }
+    function closeAll() { document.querySelectorAll('.window').forEach(w => w.style.display = 'none'); }
+
+    function updatePanel() {
+      const select = document.getElementById('itemSelect');
+      const planBox = document.getElementById('planContainer');
+      const maalaBox = document.getElementById('maalaContainer');
+      const fixed = select.options[select.selectedIndex].getAttribute('data-fixed');
+      const type = select.options[select.selectedIndex].getAttribute('data-type');
+      
+      let basePrice = 0;
+      if(fixed) {
+        basePrice = parseInt(fixed);
+        planBox.style.display = 'none';
+        maalaBox.style.display = 'none';
+      } else if(type === "maala") {
+        basePrice = parseInt(document.getElementById('maalaSelect').value);
+        planBox.style.display = 'none';
+        maalaBox.style.display = 'block';
+      } else {
+        basePrice = parseInt(document.getElementById('planSelect').value);
+        planBox.style.display = 'block';
+        maalaBox.style.display = 'none';
+      }
+      
+      document.getElementById('finalPrice').innerText = "Total: ₹" + (basePrice + 20);
+      return basePrice;
+    }
+
+    function handleAuth() {
+      const name = document.getElementById('regName').value;
+      const phone = document.getElementById('regPhone').value;
+      if(!name || !phone) { alert("Details dalo!"); return; }
+      localStorage.setItem('demoUser', JSON.stringify({name, phone}));
+      checkUser();
+      showWin('home');
+    }
+
+    function checkUser() {
+      const user = JSON.parse(localStorage.getItem('demoUser'));
+      if(user) {
+        document.getElementById('displayName').innerText = user.name;
+        document.getElementById('displayPhone').innerText = "PH: " + user.phone;
+        document.getElementById('authForm').style.display = 'none';
+        document.getElementById('profileInfo').style.display = 'block';
+      }
+    }
+
+    function logout() { localStorage.removeItem('demoUser'); location.reload(); }
+
+    function sendWhatsApp() {
+      const user = JSON.parse(localStorage.getItem('demoUser'));
+      if(!user) { alert("Pehle Profile Login Karein!"); showWin('win-profile'); return; }
+      
+      alert("Demo Success! Real website me ye direct owner ke WhatsApp par order bhejega.");
+      // Real code: window.open(`https://wa.me/[NUMBER]?text=DemoOrder`, '_blank');
+    }
+
+    window.onload = () => { checkUser(); updatePanel(); };
+  </script>
+</body>
+  </html>
